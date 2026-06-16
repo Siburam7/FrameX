@@ -41,7 +41,22 @@ rightSliderBtn.addEventListener("click", () => {
 });
 
 // auto card scrrlong animantion
+
+let isHover = false;
+
+cards.forEach((card) => {
+  card.addEventListener("mouseenter", () => {
+    isHover = true;
+  });
+
+  card.addEventListener("mouseleave", () => {
+    isHover = false;
+  });
+});
+
 setInterval(() => {
+  if (isHover) return;
+
   if (currentSlide < 5 && trueFalse === 1) {
     currentSlide++;
     sliderMain.style.transform = `translateX(-${currentSlide * 280}px)`;
@@ -55,16 +70,6 @@ setInterval(() => {
     trueFalse = 1;
   }
 }, 3000);
-
-cards.forEach((card, index) => {
-  card.addEventListener("mouseenter", () => {
-    dots[index].classList.add("activeX");
-  });
-
-  card.addEventListener("mouseleave", () => {
-    dots[index].classList.remove("activeX");
-  });
-});
 
 // Scrolling revel animation
 
@@ -103,100 +108,6 @@ function buttonAnimation(btn, arrow, text) {
 
 cardBtn.forEach((btn, index) => {
   buttonAnimation(btn, rightArrow[index], btnText[index]);
-});
-
-// Scroolimg hero animatin Trail
-
-const canvas = document.getElementById("hero-canvas");
-const ctx = canvas.getContext("2d");
-
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-
-const frameCount = 240;
-const images = [];
-const imageSeq = {
-  frame: 0,
-};
-
-for (let i = 1; i <= frameCount; i++) {
-  const img = new Image();
-
-  img.src = `frames.img/frame_${String(i).padStart(4, "0")}.png`;
-
-  images.push(img);
-}
-
-images[0].onload = () => {
-  drawImage(images[0]);
-};
-
-function drawImage(img) {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-}
-
-window.addEventListener("scroll", () => {
-  const scrollTop = window.scrollY;
-
-  const maxScroll =
-    document.querySelector(".hero").offsetHeight - window.innerHeight;
-
-  const progress = scrollTop / maxScroll;
-
-  const frameIndex = Math.min(
-    frameCount - 1,
-    Math.floor(progress * frameCount),
-  );
-
-  drawImage(images[frameIndex]);
-});
-
-// hero text scrooling animation
-
-const heroContent = document.querySelector(".hero-content");
-
-window.addEventListener("scroll", () => {
-  const scrollTop = window.scrollY;
-
-  const maxScroll =
-    document.querySelector(".hero").offsetHeight - window.innerHeight;
-
-  const progress = scrollTop / maxScroll;
-
-  // 80% tak text wahi rahega
-  if (progress > 1) {
-    const moveProgress = (progress - 1) / 0.3;
-
-    heroContent.style.transform = `translateY(-${moveProgress * 450}px)`;
-  } else {
-    heroContent.style.transform = "translateY(0)";
-  }
-});
-
-// hero background image blur
-
-window.addEventListener("scroll", () => {
-  const scrollTop = window.scrollY;
-
-  const maxScroll =
-    document.querySelector(".hero").offsetHeight - window.innerHeight;
-
-  const progress = scrollTop / maxScroll;
-
-  // Blur 15px se 0px tak
-  const blurAmount = Math.max(0, 15 - progress * 50);
-
-  canvas.style.filter = `blur(${blurAmount}px)`;
-
-  // Frame animation
-  const frameIndex = Math.min(
-    frameCount - 1,
-    Math.floor(progress * frameCount),
-  );
-
-  drawImage(images[frameIndex]);
 });
 
 // glowing courcer trail
@@ -317,3 +228,182 @@ let timer = setInterval(() => {
     clearInterval(timer);
   }
 }, 10);
+
+// box text top animation & fade - fadeOut
+
+let mainAnimationBox = document.querySelectorAll(".black-boxProMax");
+let h5Text = document.querySelectorAll(".h5classList");
+let PText = document.querySelectorAll(".PclassList");
+let cirBox = document.querySelectorAll(".cir-main-blackBox");
+
+function upperTest(head, test1, text2, circle, h2, h22) {
+  head.addEventListener("mouseenter", () => {
+    test1.style.opacity = 1;
+    text2.style.opacity = 1;
+    circle.style.opacity = 1;
+    test1.style.transform = "translateY(0px)";
+    text2.style.transform = "translateY(0px)";
+    circle.style.transform = "translateY(0px)";
+    head.style.transform = "translateY(-10px)";
+  });
+
+  head.addEventListener("mouseleave", () => {
+    test1.style.opacity = 0;
+    text2.style.opacity = 0;
+    circle.style.opacity = 0;
+    test1.style.transform = "translateY(10px)";
+    text2.style.transform = "translateY(10px)";
+    circle.style.transform = "translateY(10px)";
+    head.style.transform = "translateY(0px)";
+  });
+}
+
+mainAnimationBox.forEach((boxSingle, index) => {
+  upperTest(boxSingle, h5Text[index], PText[index], cirBox[index]);
+});
+
+// 3 "F" Text Animation
+
+const topPara = document.querySelector("#pargrapgtopText");
+const midHead = document.querySelector("#head-text-topText");
+const btmHead = document.querySelector("#head-text-topText-x");
+
+focusX(topPara, midHead, btmHead);
+
+function focusX(top, mid, btm) {
+  top.addEventListener("mouseenter", () => {
+    mid.style.opacity = "0.30";
+    btm.style.opacity = "0.30";
+  });
+  mid.addEventListener("mouseenter", () => {
+    top.style.opacity = "0.30";
+    btm.style.opacity = "0.30";
+  });
+  btm.addEventListener("mouseenter", () => {
+    top.style.opacity = "0.30";
+    mid.style.opacity = "0.30";
+  });
+
+  // mouse leave
+
+  top.addEventListener("mouseleave", () => {
+    mid.style.opacity = "1";
+    btm.style.opacity = "1";
+  });
+  mid.addEventListener("mouseleave", () => {
+    top.style.opacity = "1";
+    btm.style.opacity = "1";
+  });
+  btm.addEventListener("mouseleave", () => {
+    top.style.opacity = "1";
+    mid.style.opacity = "1";
+  });
+}
+
+// .btn dot Animation.apply.
+
+const btnMain = document.querySelector(".btn-ani");
+const dot = document.querySelector(".fa-circle");
+const btnTextNew = document.querySelector("#btn-text");
+const arrowX = document.querySelector(".arrowX");
+
+btnMain.addEventListener("mouseenter", () => {
+  dot.style.fontSize = "300px";
+  btnTextNew.style.color = "black";
+  btnTextNew.style.transform = "translateX(10px)";
+  arrowX.style.opacity = "1";
+  arrowX.style.transform = "translateX(-40px)";
+});
+
+btnMain.addEventListener("mouseleave", () => {
+  dot.style.fontSize = "10px";
+  btnTextNew.style.color = "white";
+  btnTextNew.style.transform = "translateX(0px)";
+  arrowX.style.opacity = "0";
+  arrowX.style.transform = "translateX(-50px)";
+});
+
+// slider save&like option click color Change
+
+const save = document.querySelectorAll(".save-slot");
+const like = document.querySelectorAll(".like-slot");
+
+// const saveLogo = document.querySelectorAll(".fa-bookmark");
+// const likeLogo = document.querySelectorAll(".fa-heart");
+
+// Page load par old data restore karo
+save.forEach((saveOne, idx) => {
+  if (localStorage.getItem(`save-${idx}`) === "true") {
+    saveOne.classList.add("save-toggle");
+  }
+
+  saveOne.addEventListener("click", () => {
+    saveOne.classList.toggle("save-toggle");
+
+    localStorage.setItem(
+      `save-${idx}`,
+      saveOne.classList.contains("save-toggle"),
+    );
+  });
+});
+
+like.forEach((likeOne, idx) => {
+  if (localStorage.getItem(`like-${idx}`) === "true") {
+    likeOne.classList.add("like-toggle");
+  }
+
+  likeOne.addEventListener("click", () => {
+    likeOne.classList.toggle("like-toggle");
+
+    localStorage.setItem(
+      `like-${idx}`,
+      likeOne.classList.contains("like-toggle"),
+    );
+  });
+});
+
+// O R D Span hover color chnage
+
+const spanX = document.querySelectorAll(".spanX");
+
+const line1Box1 = document.querySelector(".bg-image1");
+const line1Box2 = document.querySelector(".bg-image2");
+const line1Box3 = document.querySelector(".bg-image3");
+const line1Box4 = document.querySelector(".bg-image4");
+
+let line1 = ["1-1", "1-2", "1-3", "1-4"];
+let line2 = ["2-1", "2-2", "2-3", "2-4"];
+let line3 = ["3-1", "3-2", "3-3", "3-4"];
+let box4 = [line1Box1, line1Box2, line1Box3, line1Box4];
+
+let selectChoice = 0;
+console.log(selectChoice);
+
+spanX[0].classList.add("activeColor");
+
+spanX.forEach((span, idx) => {
+  span.addEventListener("click", () => {
+    spanX.forEach((item) => {
+      item.classList.remove("activeColor");
+    });
+    span.classList.add("activeColor");
+    selectChoice = idx;
+
+    if (selectChoice === 0) {
+      for (let i = 0; i < box4.length; i++) {
+        box4[i].style.backgroundImage =
+          `url("card-Image-ORD/${line1[i]}.jpeg")`;
+      }
+    } else if (selectChoice === 1) {
+      for (let i = 0; i < box4.length; i++) {
+        box4[i].style.backgroundImage =
+          `url("card-Image-ORD/${line2[i]}.jpeg")`;
+      }
+    } else if (selectChoice === 2) {
+      for (let i = 0; i < box4.length; i++) {
+        box4[i].style.backgroundImage =
+          `url("card-Image-ORD/${line3[i]}.jpeg")`;
+      }
+    }
+  });
+});

@@ -366,6 +366,9 @@ like.forEach((likeOne, idx) => {
 
 const spanX = document.querySelectorAll(".spanX");
 
+const h2Heading = document.querySelectorAll(".h2heading-text");
+const paraHeading = document.querySelectorAll(".paragraph-text-ord");
+
 const line1Box1 = document.querySelector(".bg-image1");
 const line1Box2 = document.querySelector(".bg-image2");
 const line1Box3 = document.querySelector(".bg-image3");
@@ -374,6 +377,35 @@ const line1Box4 = document.querySelector(".bg-image4");
 let line1 = ["1-1", "1-2", "1-3", "1-4"];
 let line2 = ["2-1", "2-2", "2-3", "2-4"];
 let line3 = ["3-1", "3-2", "3-3", "3-4"];
+
+let line1h2Text = ["Fathers Day", "Wedding Gift", "Mothers Day", "Anniversary"];
+let line2h2Text = ["Plant Parent", "Grandparents", "Groom To Be", "Husband"];
+let line3h2Text = [
+  "Abstract & Patterns",
+  "Celebrations",
+  "Color & Gradients",
+  "Family & Kids",
+];
+
+let line1ParaText = [
+  "Honor Dad with a personalized Father Day Gift.",
+  "Celebrate Love with Personalized Wedding Gift.",
+  "Pamper Her with Personalized Mother Day Gift.",
+  "Celebrate Your Love with a Custom Anniversary Gift.",
+];
+let line2ParaText = [
+  "Encourage With a Green Gift.",
+  "Cherish with a Thoughtful Gift.",
+  "Gift Him Something Special for His Big Day.",
+  "Surprice Your Husband with a Gift Hell Treasure.",
+];
+let line3ParaText = [
+  "Explore Designs Where Art Meets Intricacy.",
+  "Festivl Designs for Every Joyous Occasion.",
+  "Embrace a Spectrum of Vibrant Colors and Smooth Gradients.",
+  "Cherishable Designs Perfect for Family and Kids.",
+  ,
+];
 let box4 = [line1Box1, line1Box2, line1Box3, line1Box4];
 
 let selectChoice = 0;
@@ -393,16 +425,25 @@ spanX.forEach((span, idx) => {
       for (let i = 0; i < box4.length; i++) {
         box4[i].style.backgroundImage =
           `url("card-Image-ORD/${line1[i]}.jpeg")`;
+
+        h2Heading[i].innerText = line1h2Text[i];
+        paraHeading[i].innerText = line1ParaText[i];
       }
     } else if (selectChoice === 1) {
       for (let i = 0; i < box4.length; i++) {
         box4[i].style.backgroundImage =
           `url("card-Image-ORD/${line2[i]}.jpeg")`;
+
+        h2Heading[i].innerText = line2h2Text[i];
+        paraHeading[i].innerText = line2ParaText[i];
       }
     } else if (selectChoice === 2) {
       for (let i = 0; i < box4.length; i++) {
         box4[i].style.backgroundImage =
           `url("card-Image-ORD/${line3[i]}.jpeg")`;
+
+        h2Heading[i].innerText = line3h2Text[i];
+        paraHeading[i].innerText = line3ParaText[i];
       }
     }
   });
